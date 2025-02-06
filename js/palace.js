@@ -2,7 +2,7 @@ import { getDB } from './db.js';
 
 const racoonpalace = new WebsimSocket();
 
-export async function sendToRacoonPalace(cardData) {
+export async function sendToRacooNPalace(cardData) {
   try {
     // First fetch the image and convert it to a File object
     const response = await fetch(cardData.imageUrl);
@@ -28,7 +28,7 @@ export async function sendToRacoonPalace(cardData) {
       };
     }
     
-    // Create a new record in the RacoonPalace collection
+    // Create a new record in the RacooN Palace collection
     const racoonRecord = await racoonpalace.collection('racooncard').create({
       name: cardData.name,
       description: cardData.description,
@@ -45,7 +45,7 @@ export async function sendToRacoonPalace(cardData) {
     const allCards = await racoonpalace.collection('racooncard').getList();
     console.log('Current RacooN Palace collection:', allCards);
 
-    // Subscribe to changes in the RacoonPalace collection
+    // Subscribe to changes in the RacooN Palace collection
     racoonpalace.collection('racooncard').subscribe((cards) => {
       console.log('RacooN Palace collection updated:', cards);
     });
