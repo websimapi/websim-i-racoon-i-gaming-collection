@@ -101,15 +101,16 @@ export async function createCollectionViewer() {
       
       try {
         const racoonpalace = new WebsimSocket();
-        const racoons = await racoonpalace.collection('racoon').getList();
+        // Use the correct collection name for Palace cards.
+        const racoons = await racoonpalace.collection('racooncard').getList();
         
         displayFilteredCards(racoons, [], 'single', true); // Pass true for isPalaceView
 
         // Subscribe to real-time updates
-        racoonpalace.collection('racoon').subscribe((updatedRacoons) => {
+        racoonpalace.collection('racooncard').subscribe((updatedRacoons) => {
           if (showingPalace) { // Only update if still showing palace
             grid.innerHTML = '';
-            displayFilteredCards(updatedRacoons, [], 'single', true); // Pass true for isPalaceView
+            displayFilteredCards(updatedRacoons, [], 'single', true);
           }
         });
       } catch (error) {

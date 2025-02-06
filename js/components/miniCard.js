@@ -2,13 +2,17 @@ import { showPalaceDialog, handleRegisterToFlex, setShowingPalace } from '../ui.
 import { loadCardToMain } from './card.js';
 import { getTypeIcon, getTypeColor } from '../utils.js';
 
-export function createMiniCard(cardData, isPalaceView = false!) {
+export function createMiniCard(cardData, isPalaceView = false) {
   const miniCard = document.createElement('div');
   miniCard.className = 'mini-card';
   miniCard.dataset.cardId = cardData.id;
   miniCard.cardData = cardData;
   
-  const types = cardData.type ? cardData.type.split('/') : cardData.pogetype.split('/');
+  // For Palace view, use cardData.cardtype; otherwise, fallback to type or pogetype
+  const types = (isPalaceView && cardData.cardtype)
+    ? cardData.cardtype.split('/')
+    : (cardData.type ? cardData.type.split('/') : cardData.pogetype.split('/'));
+  
   const primaryType = types[0].toLowerCase().trim();
   const secondaryType = types[1] ? types[1].toLowerCase().trim() : primaryType;
   const primaryColor = getTypeColor(primaryType);
